@@ -1,0 +1,92 @@
+﻿:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --line: #d7deea;
+  --text: #202733;
+  --muted: #697386;
+  --brand: #1f6feb;
+  --brand-hover: #1558bf;
+  --ok-bg: #e9f9ef;
+  --ok-text: #1f7a45;
+  --err-bg: #fdecec;
+  --err-text: #b42318;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #ffffff 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+.container { max-width: 920px; margin: 32px auto; padding: 0 16px 24px; }
+.container.narrow { max-width: 480px; }
+h1 { margin: 0 0 14px; font-size: 28px; }
+h2 { margin: 0 0 12px; font-size: 20px; }
+.muted { color: var(--muted); }
+.card {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+label { display: block; margin: 10px 0 8px; font-weight: 600; }
+input, select, textarea, button {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+textarea { resize: vertical; }
+button, .btn {
+  margin-top: 12px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  width: auto;
+}
+button:hover, .btn:hover { background: var(--brand-hover); }
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.btn.ghost {
+  background: #eef2ff;
+  color: #233876;
+}
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.msg {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.msg.ok { background: var(--ok-bg); color: var(--ok-text); border-color: #b3ebc8; }
+.msg.err { background: var(--err-bg); color: var(--err-text); border-color: #f7b2b2; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.grid-form { display: grid; gap: 8px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 14px;
+}
+.footer-link { margin-top: 14px; }
+@media (max-width: 640px) {
+  .container { margin-top: 18px; }
+  h1 { font-size: 24px; }
+}

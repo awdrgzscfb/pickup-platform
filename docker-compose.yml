@@ -1,0 +1,16 @@
+﻿services:
+  pickup:
+    build: .
+    container_name: pickup-platform
+    restart: always
+    ports:
+      - "19091:8080"
+    environment:
+      - APP_ADDR=:8080
+      - DATA_DIR=/app/data
+      - DB_PATH=/app/data/pickup.db
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=change_me_please
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data:/app/data

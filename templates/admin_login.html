@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>后台登录</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container narrow">
+    <h1>后台登录</h1>
+    {{if .Error}}<div class="msg err">{{.Error}}</div>{{end}}
+
+    <form method="post" action="/admin/login" class="card">
+      <label>用户名</label>
+      <input type="text" name="username" required />
+      <label>密码</label>
+      <input type="password" name="password" required />
+      <button type="submit">登录</button>
+    </form>
+
+    <p class="footer-link"><a href="/">返回提卡页</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>提卡平台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>提取文件</h1>
+    <p class="muted">输入提取码后，选择格式即可下载（默认单文件，可选压缩包）。</p>
+
+    {{if .Message}}<div class="msg ok">{{.Message}}</div>{{end}}
+    {{if .Error}}<div class="msg err">{{.Error}}</div>{{end}}
+
+    <form method="post" action="/" class="card">
+      <label>提取码</label>
+      <input type="text" name="code" placeholder="请输入提取码" value="{{.Code}}" required />
+      <button type="submit">校验提取码</button>
+    </form>
+
+    {{if .Tier}}
+    <section class="card">
+      <h2>档位信息</h2>
+      <p>档位代码：<strong>{{.Tier.Code}}</strong></p>
+      <p>档位名称：<strong>{{.Tier.Name}}</strong></p>
+      <p>提取数量：<strong>{{.Tier.Quantity}}</strong> 条</p>
+      <div class="btn-row">
+        <a class="btn" href="/download?code={{.Code}}&type=cpa">下载 CPA 文件</a>
+        <a class="btn ghost" href="/download?code={{.Code}}&type=sub2ai">下载 SUB2AI 文件</a>
+      </div>
+      <div class="btn-row">
+        <a class="btn ghost" href="/download?code={{.Code}}&type=cpa&pack=zip">CPA 压缩包（可选）</a>
+        <a class="btn ghost" href="/download?code={{.Code}}&type=sub2ai&pack=zip">SUB2AI 压缩包（可选）</a>
+      </div>
+      <p class="muted">注意：下载后提取码会立即核销，无法重复使用。</p>
+    </section>
+    {{end}}
+  </main>
+</body>
+</html>

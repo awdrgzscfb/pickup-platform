@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>后台管理</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <h1>提卡平台后台</h1>
+      <a class="btn ghost" href="/admin/logout">退出登录</a>
+    </div>
+
+    {{if .Message}}<div class="msg ok">{{.Message}}</div>{{end}}
+    {{if .Error}}<div class="msg err">{{.Error}}</div>{{end}}
+
+    <section class="card">
+      <h2>实时库存</h2>
+      <p>总库存：<strong>{{.InventoryTotal}}</strong></p>
+      <p>可用：<strong>{{.InventoryAvailable}}</strong></p>
+      <p>已用：<strong>{{.InventoryUsed}}</strong></p>
+    </section>
+
+    <section class="card">
+      <h2>1) 新增/更新档位（档位=提取数量）</h2>
+      <form method="post" action="/admin/tiers/create" class="grid-form">
+        <label>档位代码（唯一）</label>
+        <input type="text" name="code" placeholder="例如 vip10" required />
+
+        <label>档位名称</label>
+        <input type="text" name="name" placeholder="例如 VIP 10条档位" required />
+
+        <label>提取数量</label>
+        <input type="number" name="quantity" min="1" step="1" placeholder="例如 10" required />
+
+        <button type="submit">保存档位</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>2) 导入提取码</h2>
+      <form method="post" action="/admin/codes/import" enctype="multipart/form-data" class="grid-form">
+        <label>选择档位</label>
+        <select name="tier_id" required>
+          <option value="">请选择</option>
+          {{range .Tiers}}
+          <option value="{{.ID}}">{{.Name}} ({{.Code}} / {{.Quantity}}条)</option>
+          {{end}}
+        </select>
+
+        <label>过期日期（可选）</label>
+        <input type="date" name="expire_at" />
+
+        <label>文本导入（每行一个提取码）</label>
+        <textarea name="codes" rows="6" placeholder="code-a&#10;code-b"></textarea>
+
+        <label>文件导入（txt/csv，可选）</label>
+        <input type="file" name="codes_file" accept=".txt,.csv" />
+
+        <button type="submit">开始导入</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>3) 导入固定格式原始内容（库存池）</h2>
+      <form method="post" action="/admin/inventory/import" enctype="multipart/form-data" class="grid-form">
+        <label>文本导入（JSON数组 / JSON对象 / JSONL）</label>
+        <textarea name="inventory_text" rows="8" placeholder='[{"email":"a@example.com","refresh_token":"xxx"}]'></textarea>
+
+        <label>文件导入（txt/json/jsonl，可选）</label>
+        <input type="file" name="inventory_file" accept=".txt,.json,.jsonl" />
+
+        <button type="submit">导入库存</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>档位列表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>代码</th>
+            <th>名称</th>
+            <th>数量</th>
+            <th>创建时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Tiers}}
+          <tr>
+            <td>{{.ID}}</td>
+            <td>{{.Code}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.Quantity}}</td>
+            <td>{{.CreatedAt}}</td>
+          </tr>
+          {{else}}
+          <tr><td colspan="5">暂无档位</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>最近提取码状态（核销实时可见）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>提取码</th>
+            <th>档位</th>
+            <th>状态</th>
+            <th>核销时间</th>
+            <th>创建时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .RecentCodes}}
+          <tr>
+            <td>{{.Code}}</td>
+            <td>{{.TierName}}</td>
+            <td>{{.Status}}</td>
+            <td>{{if .UsedAt.Valid}}{{.UsedAt.Time}}{{end}}</td>
+            <td>{{.CreatedAt}}</td>
+          </tr>
+          {{else}}
+          <tr><td colspan="5">暂无记录</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>最近提取日志</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>提取码</th>
+            <th>档位</th>
+            <th>类型</th>
+            <th>数量</th>
+            <th>结果</th>
+            <th>时间</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .RecentLogs}}
+          <tr>
+            <td>{{.CodeText}}</td>
+            <td>{{.TierName}}</td>
+            <td>{{.OutputType}}</td>
+            <td>{{.ItemCount}}</td>
+            <td>{{.Result}}</td>
+            <td>{{.CreatedAt}}</td>
+          </tr>
+          {{else}}
+          <tr><td colspan="6">暂无记录</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
